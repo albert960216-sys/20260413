@@ -152,6 +152,9 @@ function expandIframe() {
   isExpanded = true;
   if (!iframeElement) return;
 
+  // 在展開前重新設定 src 屬性，強制刷新 iframe 內容
+  iframeElement.attribute('src', urls[hoveredIndex]);
+
   iframeElement.style('pointer-events', 'auto'); // 允許操作內部網頁
   iframeElement.size(width * 0.75, height * 0.75);
   iframeElement.position(width * 0.125, height * 0.125);
